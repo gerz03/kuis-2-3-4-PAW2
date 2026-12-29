@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --prefix uts-PAW2-Perbaikan --omit=dev && npm ci --prefix 2428240067-frontend --include=dev",
+  "buildCommand": "npm run build --prefix 2428240067-frontend",
+  "outputDirectory": "2428240067-frontend/dist",
+  "regions": ["sin1"],
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

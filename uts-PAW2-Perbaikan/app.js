@@ -37,15 +37,21 @@ app.get('/kota', menuController.getCities);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-async function start() {
-  const port = Number(process.env.PORT || 3000);
-  if (!Number.isInteger(port) || port < 1 || port > 65535) throw Error('PORT tidak valid.');
+async function initialize() {
   if ((process.env.JWT_SECRET || '').trim().length < 32)
     throw Error('Jalankan npm run setup atau isi JWT_SECRET acak minimal 32 karakter di .env.');
   if (!/^[1-9]\d*[smhd]$/.test(process.env.JWT_EXPIRES_IN || '1h'))
     throw Error('Gunakan JWT_EXPIRES_IN seperti 30m atau 1h.');
   await hubungkanDatabase();
   await Promise.all([User.init(), Kategori.init()]);
+}
+
+app.initialize = initialize;
+
+async function start() {
+  const port = Number(process.env.PORT || 3000);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) throw Error('PORT tidak valid.');
+  await initialize();
   const server = app.listen(port, '127.0.0.1', () => {
     console.log('API UTS siap di http://127.0.0.1:' + port);
   });
