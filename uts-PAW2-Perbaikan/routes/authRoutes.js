@@ -1,0 +1,8 @@
+const router = require('express').Router();
+const auth = require('../controllers/authController');
+const verifyToken = require('../middlewares/verifyToken');
+
+router.post('/register', auth.register);
+router.post('/login', auth.login);
+router.get('/me', verifyToken, auth.me);
+module.exports = router;
